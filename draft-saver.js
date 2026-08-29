@@ -88,7 +88,7 @@
       card.dataset.superset=String(!!ex.superset);card.classList.toggle('is-superset',!!ex.superset);const superCheck=card.querySelector('.superset-next');if(superCheck)superCheck.checked=!!ex.superset;
       [...card.querySelectorAll('.set-box')].forEach((box,j)=>{const set=ex.sets[j]||{};box.querySelector('.set-check').checked=!!set.done;box.querySelector('.kg').value=set.kg||'';box.querySelector('.reps').value=set.reps||'';box.querySelector('.set-type').value=set.setType||'work';box.querySelector('.rir').value=set.rir??''});
     });
-    renderWarmup();window.fitnessUpgrade.setSessionStartedAt(+draft.startedAt||Date.now());
+    renderWarmup();window.fiveSplitCore?.decorate();window.fitnessUpgrade.setSessionStartedAt(+draft.startedAt||Date.now());
     $('draftBanner').hidden=true;setStatus(`已恢复 ${new Date(draft.savedAt).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})} 的草稿`);restoring=false;offerChecked=true;
     const focus=[...document.querySelectorAll('.exercise-track')].find(card=>[...card.querySelectorAll('.set-check')].some(x=>!x.checked));focus?.scrollIntoView({behavior:'smooth',block:'start'});toast('未完成训练已恢复');
   }
