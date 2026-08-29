@@ -215,7 +215,7 @@
     $('finishWorkout').onclick=()=>{
       const {p,warmup,sets}=collectWorkout();if(!sets.some(x=>!x.skipped&&workEntries(x).length))return toast('请至少勾选一组实际完成的正式训练');
       const prs=sets.filter(x=>Math.max(0,...workEntries(x).map(estimated1RM))>historicalE1RM(x.name)).map(x=>x.name),volume=workoutVolume(sets),work=sets.flatMap(workEntries),duration=Math.max(1,Math.round((Date.now()-(sessionStartedAt||Date.now()-60*60*1000))/60000)),bestE1rm=Math.max(0,...work.map(estimated1RM)),readiness=latestReadiness();
-      if(sessionGym.includes('铁锤')&&data.hammerUsed<7)data.hammerUsed++;
+      if(sessionGym.includes('铁锤')&&data.hammerRemaining>0)data.hammerRemaining--;
       const record={date:dateKey(),gym:sessionGym,type:p.type,duration:String(duration),feeling:'按现场状态调整完成',note:p.cardio,warmup,sets,volume,prs,bestE1rm,readiness};
       stopRest();addRecord(record);warmupState={};selectedPlan=nextIndex();sessionGym=autoGym();sessionStartedAt=null;saveUpgrades();render();showSummary(record);toast(prs.length?`训练已保存，出现 ${prs.length} 项新纪录！`:`训练已保存｜总容量 ${volume}kg`);
     };
@@ -247,5 +247,6 @@
   document.addEventListener('submit',()=>setTimeout(autoBackup,250),true);
   document.addEventListener('change',()=>setTimeout(autoBackup,250),true);
   window.addEventListener('pagehide',autoBackup);
+  window.fitnessUpgrade={buildExerciseCard,enhanceTracker,bindTrackerControls,saveUpgrades,setSessionStartedAt:value=>{sessionStartedAt=value},getSessionStartedAt:()=>sessionStartedAt};
   injectUpgradeUI();autoBackup();render();
 })();
