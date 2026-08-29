@@ -14,7 +14,7 @@
         ['下斜推胸机',3,'10–12',['宽角度推胸机','挂片式平板推胸','器械双杠臂屈伸']],
         ['绳索夹胸',3,'12–15',['一体式夹胸飞鸟','蝴蝶机夹胸（轻重量）','哑铃飞鸟']],
         ['俯卧撑（可选）',2,'接近力竭前2次',['跪姿俯卧撑','宽角度推胸机（轻重量）','跳过这项']],
-        ['器械卷腹（可选）',3,'12–15',['垂直举腿','绳索卷腹','平板支撑']],
+        ['上斜哑铃卧推（加练）',3,'10–12',['上斜史密斯卧推','插片式上斜推胸','挂片式上斜推胸（轻重量）']],
         ['单臂绳索夹胸（加练）',3,'12–15',['一体式夹胸飞鸟','蝴蝶机夹胸（轻重量）','跳过这项']]
       ]
     },
@@ -30,7 +30,7 @@
         ['直臂下压',3,'12–15',['单臂绳索下拉','轻重量高位下拉','双手一体式高位下拉']],
         ['分动式划船',3,'10–12',['Flex胸托划船','器械坐姿划船','低位绳索划船']],
         ['反向蝴蝶机（可选）',3,'12–15',['一体式后束飞鸟','绳索面拉','俯身哑铃飞鸟']],
-        ['器械卷腹（可选）',3,'12–15',['垂直举腿','绳索卷腹','平板支撑']],
+        ['双手一体式高位下拉（加练）',3,'10–12',['分动式高位下拉','单臂高位下拉','高位下拉机']],
         ['单臂器械划船（加练）',3,'10–12',['分动式划船','单臂哑铃划船','低位绳索划船']]
       ]
     },
@@ -47,7 +47,7 @@
         ['俯卧腿弯举机',3,'10–12',['坐姿腿弯举机','哑铃罗马尼亚硬拉','单腿腿弯举']],
         ['臀内收机（可选）',3,'12–20',['站姿髋内收','宽站距倒蹬（轻重量）','相扑深蹲']],
         ['腿举机提踵（可选）',3,'12–20',['史密斯提踵','徒手提踵','台阶提踵']],
-        ['器械卷腹（可选）',3,'12–15',['垂直举腿','绳索卷腹','平板支撑']]
+        ['斜蹲机（加练）',3,'10–12',['哈克深蹲机（轻重量）','45度倒蹬机（轻重量）','史密斯深蹲']]
       ]
     },
     {
@@ -62,7 +62,7 @@
         ['绳索面拉',3,'12–15',['反向蝴蝶机','一体式后束飞鸟','俯身哑铃飞鸟']],
         ['单臂绳索侧平举',3,'12–15',['坐姿侧平举机','挂片式飞肩机','哑铃侧平举']],
         ['一体式后束飞鸟（可选）',3,'12–15',['反向蝴蝶机','绳索面拉','俯身哑铃飞鸟']],
-        ['器械卷腹（可选）',3,'12–15',['垂直举腿','绳索卷腹','平板支撑']]
+        ['哑铃侧平举（加练）',3,'12–15',['坐姿侧平举机','挂片式飞肩机','单臂绳索侧平举']]
       ]
     },
     {
@@ -78,7 +78,7 @@
         ['器械双杠臂屈伸',3,'10–12',['坐姿臂屈伸机','绳索下压','单臂绳索下压']],
         ['坐姿弯举机',3,'10–12',['牧师凳弯举机','绳索弯举','交替哑铃弯举']],
         ['单臂绳索下压（可选）',3,'12–15',['绳索下压','坐姿臂屈伸机','器械双杠臂屈伸']],
-        ['器械卷腹（可选）',3,'12–15',['垂直举腿','绳索卷腹','平板支撑']]
+        ['单臂绳索弯举（可选）',3,'12–15',['绳索弯举','坐姿弯举机','交替哑铃弯举']]
       ]
     },
     {
@@ -127,6 +127,27 @@
     '结束前轻松走3–5分钟并做无痛范围内的放松呼吸。',
     '结束前慢走3–5分钟；只拉伸当天训练部位，不弹震。'
   ];
+  const corePlans=[
+    [['器械卷腹',3,'12–15',['绳索卷腹','反向卷腹']],['平板支撑',3,'30–45秒',['死虫式','Pallof抗旋转']]],
+    [['垂直举腿',3,'10–15',['反向卷腹','器械卷腹']],['Pallof抗旋转',3,'每侧10–12',['侧平板支撑','死虫式']]],
+    [['死虫式',3,'每侧10',['鸟狗式','Pallof抗旋转']],['侧平板支撑',3,'每侧20–40秒',['平板支撑','鸟狗式']]],
+    [['绳索卷腹',3,'12–15',['器械卷腹','反向卷腹']],['反向卷腹',3,'12–15',['垂直举腿','死虫式']]],
+    [['垂直举腿',3,'10–15',['反向卷腹','器械卷腹']],['平板支撑',3,'30–45秒',['侧平板支撑','Pallof抗旋转']]],
+    [['死虫式',2,'每侧10',['鸟狗式','Pallof抗旋转']],['鸟狗式',2,'每侧10',['死虫式','侧平板支撑']]],
+    [['器械卷腹',3,'12–15',['绳索卷腹','反向卷腹']],['平板支撑',3,'30–45秒',['侧平板支撑','死虫式']]]
+  ];
+
+  Object.assign(exerciseGuides,{
+    '器械卷腹':['调节座椅或胸垫，让器械转轴接近腹部弯曲位置，双脚踩稳。','呼气时用腹部把肋骨向骨盆方向卷起，停顿1秒，再慢慢还原。','不要用手臂猛拉、甩动身体或把动作变成髋部前屈。'],
+    '绳索卷腹':['面对龙门架跪下，绳索放在头部两侧，髋部位置基本固定。','呼气收腹，让胸骨向骨盆靠近；腹部收紧后慢慢回到起始位。','不要只用手臂拉绳、臀部大幅后坐或腰部过度反弓。'],
+    '反向卷腹':['仰卧并让腰背贴稳垫面，屈膝约90°，双手扶稳固定处。','呼气时用下腹带动骨盆轻轻卷起，膝盖向胸口靠近，再控制下放。','不要靠甩腿获得惯性，也不要让腰部突然砸回垫面。'],
+    '垂直举腿':['前臂压稳支撑垫、肩膀下沉，腰背贴靠垫，双腿自然下垂。','收紧腹部并屈膝抬向胸口，骨盆轻微后卷，随后缓慢下放。','不要耸肩、摆腿或为了高度让腰部过度前弓。'],
+    '平板支撑':['前臂平行放稳，肘在肩正下方，头、背、髋和脚跟尽量成一直线。','收紧腹部和臀部，保持自然呼吸，到姿势开始变形前结束。','不要塌腰、撅臀、憋气或用肩膀硬撑过长时间。'],
+    '侧平板支撑':['侧卧后以前臂和脚支撑，肘在肩下；需要降低难度可用膝盖支撑。','抬起髋部并保持头、躯干和腿成直线，腹部持续收紧并呼吸。','不要让髋部下沉、身体向前旋转或让肩膀挤向耳朵。'],
+    '死虫式':['仰卧，髋膝约90°，双臂伸向上方，让腰背自然贴住垫面。','呼气收腹，缓慢伸出对侧手脚，腰不离地，再回到中间换边。','不要追求手脚落得很低而导致腰部拱起，也不要动作过快。'],
+    '鸟狗式':['四点跪姿，双手在肩下、膝盖在髋下，脊柱保持中立。','同时伸出对侧手脚，停顿后控制收回，骨盆始终朝向地面。','不要扭腰、抬腿过高或耸肩。'],
+    'Pallof抗旋转':['龙门架调到胸口高度，侧对滑轮站稳，双手把手柄放在胸前。','收紧腹部并把手臂向前伸直，抵抗绳索把身体拉转，再缓慢收回。','不要转动肩膀和骨盆、憋气或使用无法稳定控制的重量。']
+  });
 
   plans.splice(0,plans.length,...splitPlans);
   plans.forEach(p=>p.library=[...p.ex]);
@@ -148,6 +169,40 @@
   function setOptions(select,items){
     if(!select)return;
     select.innerHTML=items.map(([value,label])=>`<option value="${esc(value)}">${esc(label)}</option>`).join('');
+  }
+  function ensureCoreStyles(){
+    if($('fiveSplitCoreStyles'))return;
+    const style=document.createElement('style');style.id='fiveSplitCoreStyles';
+    style.textContent='.core-addon-head{margin:24px 0 12px;padding:16px;border:1px solid #cfe2d5;border-radius:16px;background:linear-gradient(135deg,#f1f8f3,#fff)}.core-addon-head h3{margin:4px 0 6px}.core-addon-head p{margin:0;color:#52645a;line-height:1.65}.core-addon-head label{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:700}.core-exercise{border-color:#bdd8c6!important}.core-exercise h3:after{content:"腹部加练";display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#e5f4e9;color:#28613c;font-size:12px;vertical-align:middle}';
+    document.head.append(style);
+  }
+  function coreNamesForPlan(){return new Set((corePlans[selectedPlan]||corePlans[6]).flatMap(x=>[x[0],...(x[3]||[])]))}
+  function bindSkipAllCore(){
+    const skip=$('skipAllCore');if(!skip)return;
+    skip.onchange=()=>document.querySelectorAll('#setTracker .core-exercise .skip-exercise').forEach(box=>{box.checked=skip.checked;box.dispatchEvent(new Event('change',{bubbles:true}))});
+  }
+  function decorateCoreTracker(){
+    const tracker=$('setTracker');if(!tracker)return;
+    ensureCoreStyles();
+    const names=coreNamesForPlan(),cards=[...tracker.querySelectorAll('.exercise-track')].filter(card=>card.dataset.core==='true'||names.has(card.dataset.name));
+    if(!cards.length)return;
+    cards.forEach(card=>{card.dataset.core='true';card.classList.add('core-exercise');if(/秒/.test(card.dataset.reps||''))card.querySelectorAll('.reps').forEach(x=>x.placeholder='秒数')});
+    let head=$('coreAddonHead');
+    if(!head){head=document.createElement('div');head.id='coreAddonHead';head.className='core-addon-head';head.innerHTML='<p class="eyebrow">CORE ADD-ON</p><h3>腹部加练｜8–12分钟</h3><p>安排在力量训练之后、有氧之前。动作保持慢而可控，不必做到力竭；腹部明显酸痛或腰部不舒服时可以整项跳过。</p><label><input id="skipAllCore" type="checkbox">今天跳过全部腹部加练</label>';cards[0].before(head)}
+    bindSkipAllCore();
+  }
+  function injectCoreAddon(){
+    const tracker=$('setTracker'),toolbar=$('trackerTools');if(!tracker||!toolbar||$('coreAddonHead'))return;
+    const head=document.createElement('div');head.id='coreAddonHead';head.className='core-addon-head';head.innerHTML='<p class="eyebrow">CORE ADD-ON</p><h3>腹部加练｜8–12分钟</h3><p>安排在力量训练之后、有氧之前。动作保持慢而可控，不必做到力竭；腹部明显酸痛或腰部不舒服时可以整项跳过。</p><label><input id="skipAllCore" type="checkbox">今天跳过全部腹部加练</label>';
+    toolbar.before(head);
+    for(const [name,groups,reps,alts] of (corePlans[selectedPlan]||corePlans[6])){
+      const card=window.fitnessUpgrade.buildExerciseCard(name,groups,reps);card.dataset.core='true';card.classList.add('core-exercise');
+      const select=card.querySelector('.alt-select');select.innerHTML=[name,...alts].map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('')+'<option value="__custom">修改动作名称…</option>';
+      card.querySelector('.alternative-note').textContent='按当天状态选择腹部动作；腰部不舒服时跳过，不强行完成。';
+      if(/秒/.test(reps))card.querySelectorAll('.reps').forEach(x=>x.placeholder='秒数');
+      toolbar.before(card);
+    }
+    window.fitnessUpgrade.enhanceTracker();decorateCoreTracker();
   }
   function forceHuanranUI(){
     sessionGym=HUANRAN;
@@ -183,9 +238,10 @@
   }
 
   const previousTracker=renderTracker;
-  renderTracker=function(){sessionGym=HUANRAN;previousTracker();forceHuanranUI()};
+  renderTracker=function(){sessionGym=HUANRAN;previousTracker();injectCoreAddon();forceHuanranUI()};
   const previousRender=render;
   render=function(){sessionGym=HUANRAN;if($('equipmentGym'))$('equipmentGym').value=HUANRAN;previousRender();forceHuanranUI()};
   forceHuanranUI();
+  window.fiveSplitCore={decorate:decorateCoreTracker};
   render();
 })();
