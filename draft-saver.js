@@ -46,9 +46,10 @@
         rir:box.querySelector('.rir')?.value??''
       }))
     }));
-    const meaningful=warmup.some(Boolean)||exercises.some(ex=>ex.skipped||ex.superset||ex.sets.some(s=>s.done||s.kg||s.reps||s.setType!=='work'||(s.rir!==''&&s.rir!=='2')));
-    if(!meaningful)return;
+    const meaningful=warmup.some(Boolean)||exercises.some(ex=>ex.skipped||ex.sets.some(s=>s.done||s.kg||s.reps||(s.rir!==''&&s.rir!=='2')));
+    if(!meaningful&&![...document.querySelectorAll('#setTracker .set-type, #setTracker .superset-next')].some(x=>x.type==='checkbox'?x.checked!==x.defaultChecked:x.value!==(x.dataset.initial||'work')))return;
     const now=new Date(),draft={version:1,savedAt:now.toISOString(),startedAt:window.fitnessUpgrade.getSessionStartedAt()||now.getTime(),selectedPlan,sessionGym,sessionVolume,warmup,exercises};
+    draft.cardio=$('cardioResult')?.value;
     localStorage.setItem(DRAFT_KEY,JSON.stringify(draft));
     setStatus(`已自动保存 ${now.toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})}`);
   }
@@ -70,6 +71,7 @@
     sessionVolume=['quick','standard','enhanced'].includes(draft.sessionVolume)?draft.sessionVolume:'standard';
     warmupState[selectedPlan]=Array.isArray(draft.warmup)?draft.warmup:[];
     renderTracker();
+    if($('cardioResult'))$('cardioResult').value=draft.cardio||'跳过';
     const tracker=$('setTracker'),existing=[...tracker.querySelectorAll('.exercise-track')],used=new Set();
     tracker.innerHTML='';
     draft.exercises.forEach(ex=>{

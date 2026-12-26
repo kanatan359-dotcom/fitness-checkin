@@ -138,6 +138,7 @@
   ];
 
   Object.assign(exerciseGuides,{
+    '臀桥':['仰卧屈膝，双脚与髋同宽，脚掌踩稳。','呼气收臀，抬髋至肩、髋、膝大致成一直线，停顿后缓慢下放。','避免用腰后仰顶高或膝盖内扣。'],
     '器械卷腹':['调节座椅或胸垫，让器械转轴接近腹部弯曲位置，双脚踩稳。','呼气时用腹部把肋骨向骨盆方向卷起，停顿1秒，再慢慢还原。','不要用手臂猛拉、甩动身体或把动作变成髋部前屈。'],
     '绳索卷腹':['面对龙门架跪下，绳索放在头部两侧，髋部位置基本固定。','呼气收腹，让胸骨向骨盆靠近；腹部收紧后慢慢回到起始位。','不要只用手臂拉绳、臀部大幅后坐或腰部过度反弓。'],
     '反向卷腹':['仰卧并让腰背贴稳垫面，屈膝约90°，双手扶稳固定处。','呼气时用下腹带动骨盆轻轻卷起，膝盖向胸口靠近，再控制下放。','不要靠甩腿获得惯性，也不要让腰部突然砸回垫面。'],
@@ -162,7 +163,86 @@
     '训练2：背和二头':1,'训练2：背和三头':1,
     '训练3：腿和肩':2
   });
-  nextIndex=function(){const main=[...data.records].reverse().find(r=>planIndexForType(r.type)>=0);return main?(planIndexForType(main.type)+1)%5:0};
+  // 保留 0–6 的编号，兼容旧训练草稿。
+  for(const [title,base] of [['腿前',2],['上半身',6],['腿后',2],['休息',6]]){
+    const plan={title,type:title,ex:[],library:[],cardio:plans[base].cardio};
+    plans.push(plan);
+    if(title!=='休息')mainPlans.push(plan);
+    warmups.push(warmups[base]);
+    cooldowns.push(cooldowns[base]);
+  }
+  const week=[1,10,7,8,11,9,0];
+  const weekday=()=> (new Date().getDay()+6)%7;
+  const now=new Date();
+  const alternate=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()-weekday())/604800000)%2===1;
+  const chest=['上斜哑铃卧推|3||上斜推胸机','平板史密斯卧推|2||平板推胸机'];
+  const back=['宽握高位下拉|3||分动式高位下拉','宽距正手水平划船|2||Flex胸托划船'];
+  function schedule(id,title,prep,rows,minutes){
+    const p=plans[id]??={type:title};
+    p.title=title;
+    if(id===7||id===9)p.cardio=plans[2].cardio;
+    for(const limits of Object.values(volumeLimits))limits[id]=rows.length;
+    p.library=rows.map(row=>{
+      const [name,n,reps,alts,tip,warm]=row.split('|');
+      return [name,+n+(+warm||0),reps||'自定',alts?alts.split('、'):[],tip,+warm||0];
+    });
+    p.ex=p.library;
+    warmups[id]={title:title+' · 准备',steps:prep.map(x=>[x,'', '在舒适范围内完成，保留余力。'])};
+    if(minutes){
+      p.cardio='跑步机轻松走 '+minutes+' 分钟，坡度 0–2%，速度按体感调整。';
+      cooldowns[id]='全身轻柔拉伸，不强压。';
+    }
+    corePlans[id]=id===8?[['侧平板支撑',4,'每侧自定秒数',['Pallof抗旋转']]]:
+      [['高位下拉窄握卷腹',4,'12–15',['反向山羊挺身','器械仰卧抬腿','仰卧板抬腿','悬挂举腿']]];
+  }
+  schedule(9,'腿后 · 腘绳肌',['左侧激活','动态拉伸与行走弓步 5–10 分钟','反向蝴蝶机','器械侧平举 · 上半程'],[
+    '坐姿腿弯举机|4|8–12||调稳座椅，控制回程|2',
+    '哈克深蹲机|3|6–10|史密斯深蹲、深蹲架深蹲|肩宽高脚位，脚尖自然外展，可补哈克分腿蹲',
+    '臀桥|2||徒手臀桥、哑铃臀桥|共 2–3 组，按状态加一组。收臀抬髋，顶端停顿，缓慢下放',
+    '器械分腿蹲|2||保加利亚分腿蹲|左侧先做，最多两组',
+    '臀外展机|3|||保持骨盆稳定'
+  ]);
+  schedule(0,'胸＋二头',['上身动态拉伸、猫牛式','肩胛活动、左侧肱骨位置检查','肩胛悬挂或肩胛引体'],[
+    '肩伸位坐姿绳索弯举|3|12||上臂略在身后，匀速发力',
+    '肩屈位器械弯举|3|10|肩屈位绳索弯举|固定上臂，保持支撑稳定',
+    '史密斯平板卧推|3|11 / 9 / 7|平板推胸机、杠铃卧推|核心稳定，保持呼吸|2',
+    '上斜史密斯卧推|3||上斜推胸机、上斜哑铃卧推|器械被占用时直接替换|1',
+    '绳索夹胸|3|12|蝴蝶机夹胸',
+    '坐姿侧平举机|4|10–15|哑铃侧平举|微前倾，收肋，慢速控制上半程，可短暂停顿',
+    '带内收角器械平推|3|12|平板推胸机|稳定控制全程',
+    '双杠臂屈伸|3|15|下斜推胸机|动作变形前结束'
+  ]);
+  schedule(1,'背＋三头',['背部动态拉伸、猫牛式、肩胛活动','仰卧哑铃上提或直臂下压','肩胛主导的轻量实力推'],[
+    '单臂高位下拉|3|8–12|对握高位下拉、反手高位下拉|稳定骨盆，控制节奏|2',
+    '胸托T杠划船|3|10|Flex胸托划船|核心收紧，脊柱中立',
+    '单臂器械划船|3|10|单臂绳索划船|肘向后下，躯干不旋转或侧弯',
+    '双手坐姿划船|3|10||开肘，控制伸展和收紧',
+    '阔角度器械拉背|3|12|大剪刀高位下拉|全程保持张力',
+    '山羊挺身|3|15||躯干抬至与腿成直线',
+    '单臂肩伸位绳索臂屈伸|3|||上臂靠后，控制伸肘',
+    '双臂过头绳索臂屈伸|3|||保持上臂稳定'
+  ]);
+  schedule(7,'腿前 · 股四头肌',['左侧激活、动态拉伸','核心激活','膝关节轻量热身'],[
+    '手臂训练（自选）|5||绳索弯举、绳索下压|合计五组',
+    '腿屈伸机|4|12–15||匀速控制离心，可短暂停顿',
+    '臀内收机|4|||控制打开幅度',
+    '史密斯深蹲|5||深蹲架深蹲|中位站姿，深度以动作稳定为准',
+    '45度倒蹬机|4|10|哈克深蹲机|中等站距，匀速推起，不锁膝',
+    '坐姿侧平举机|3|12–15|哑铃侧平举|第一轮，控制全程',
+    '哑铃侧平举|3|12–15|坐姿侧平举机|第二轮，手背相对',
+    '器械臀推机|4|12–15||中等站距，微收下巴，核心稳定'
+  ]);
+  schedule(8,'全身上肢',['上身动态活动','肩胛激活、首项轻量试做'],[
+    ...alternate?[...back,...chest]:[...chest,...back],
+    alternate?'杠铃推肩|3||实力推、插片式推肩机|隔周肩推变式':'实力推|3||杠铃推肩、插片式推肩机',
+    '哑铃侧平举|3||坐姿侧平举机、Y举','绳索面拉|3','哑铃前平举|2',
+    '器械弯举|3||牧师凳弯举机|与过头臂屈伸交替完成','绳索过顶臂屈伸|3'
+  ]);
+  schedule(10,'主动恢复',['全身动态活动'],[],30);
+  schedule(11,'备餐休息日',['全身舒展'],[],40);
+  exerciseGuides['高位下拉窄握卷腹']=exerciseGuides['绳索卷腹'];
+  exerciseGuides['反向山羊挺身']=['躯干支撑稳定。','腹部等长收紧，缓慢抬腿至躯干延长线。','不甩腿或过伸腰部。'];
+  nextIndex=()=>week[weekday()];
   selectedPlan=nextIndex();
   sessionGym=HUANRAN;
 
@@ -188,12 +268,12 @@
     if(!cards.length)return;
     cards.forEach(card=>{card.dataset.core='true';card.classList.add('core-exercise');if(/秒/.test(card.dataset.reps||''))card.querySelectorAll('.reps').forEach(x=>x.placeholder='秒数')});
     let head=$('coreAddonHead');
-    if(!head){head=document.createElement('div');head.id='coreAddonHead';head.className='core-addon-head';head.innerHTML='<p class="eyebrow">CORE ADD-ON</p><h3>腹部加练｜8–12分钟</h3><p>安排在力量训练之后、有氧之前。动作保持慢而可控，不必做到力竭；腹部明显酸痛或腰部不舒服时可以整项跳过。</p><label><input id="skipAllCore" type="checkbox">今天跳过全部腹部加练</label>';cards[0].before(head)}
+    if(!head){head=document.createElement('div');head.id='coreAddonHead';head.className='core-addon-head';head.innerHTML='<p class="eyebrow">CORE ADD-ON</p><h3>腹部训练 · 按状态选择</h3><p>安排在力量训练之后、有氧之前。动作保持慢而可控，不必做到力竭；腹部明显酸痛或腰部不舒服时可以整项跳过。</p><label><input id="skipAllCore" type="checkbox">今天跳过全部腹部加练</label>';cards[0].before(head)}
     bindSkipAllCore();
   }
   function injectCoreAddon(){
     const tracker=$('setTracker'),toolbar=$('trackerTools');if(!tracker||!toolbar||$('coreAddonHead'))return;
-    const head=document.createElement('div');head.id='coreAddonHead';head.className='core-addon-head';head.innerHTML='<p class="eyebrow">CORE ADD-ON</p><h3>腹部加练｜8–12分钟</h3><p>安排在力量训练之后、有氧之前。动作保持慢而可控，不必做到力竭；腹部明显酸痛或腰部不舒服时可以整项跳过。</p><label><input id="skipAllCore" type="checkbox">今天跳过全部腹部加练</label>';
+    const head=document.createElement('div');head.id='coreAddonHead';head.className='core-addon-head';head.innerHTML='<p class="eyebrow">CORE ADD-ON</p><h3>腹部训练 · 按状态选择</h3><p>安排在力量训练之后、有氧之前。动作保持慢而可控，不必做到力竭；腹部明显酸痛或腰部不舒服时可以整项跳过。</p><label><input id="skipAllCore" type="checkbox">今天跳过全部腹部加练</label>';
     toolbar.before(head);
     for(const [name,groups,reps,alts] of (corePlans[selectedPlan]||corePlans[6])){
       const card=window.fitnessUpgrade.buildExerciseCard(name,groups,reps);card.dataset.core='true';card.classList.add('core-exercise');
@@ -209,17 +289,17 @@
     const hero=document.querySelector('.hero');
     if(hero){
       const title=hero.querySelector('h2'),copy=hero.querySelector('p');
-      if(title)title.textContent='焕燃星五分化训练，可按当天状态自由切换';
-      if(copy)copy.textContent='胸、背、腿、肩、手臂循环；每次力量训练后完成40–45分钟有氧。';
+      if(title)title.textContent='周'+'一二三四五六日'[weekday()]+' · '+plans[nextIndex()].title;
+      if(copy)copy.textContent='周一背 · 周二休息 · 周三腿前 · 周四上半身 · 周五休息 · 周六腿后 · 周日胸';
     }
     let overview=document.querySelector('.transition-plan');
     if(!overview){overview=document.createElement('section');overview.className='card panel transition-plan';document.querySelector('.today-workout')?.after(overview)}
     if(overview&&!overview.dataset.fiveSplit){
       overview.dataset.fiveSplit='true';
-      overview.innerHTML='<p class="eyebrow">FIVE-DAY SPLIT</p><h2>焕燃星五分化顺序</h2><div class="visit-plan"><span><b>训练1</b> 胸部</span><span><b>训练2</b> 背部</span><span><b>训练3</b> 腿部</span><span><b>训练4</b> 肩部</span><span><b>训练5</b> 手臂</span></div><p class="guide">不绑定星期，去健身房时按推荐继续，也可以直接选择今天想练的部位。每次力量训练后安排40–45分钟跑步机或爬楼机有氧。</p>';
+      overview.innerHTML='<h2>焕燃星 · 每周安排</h2><div class="visit-plan">'+week.map((id,i)=>'<span><b>周'+'一二三四五六日'[i]+'</b> '+plans[id].title+'</span>').join('')+'</div>';
     }
     setOptions($('planChoice'),[
-      ['0','胸部'],['1','背部'],['2','腿部'],['3','肩部'],['4','手臂（二头＋三头）'],['5','恢复训练 / 状态不好'],['6','完全自由训练 / 自己组合']
+      ['1','周一 · 背＋三头'],['10','周二 · 主动恢复'],['7','周三 · 腿前'],['8','周四 · 上半身'],['11','周五 · 备餐休息'],['9','周六 · 腿后'],['0','周日 · 胸'],['2','备选 · 腿部'],['3','备选 · 肩部'],['4','备选 · 手臂'],['5','恢复训练'],['6','自由训练']
     ]);
     $('planChoice').value=String(selectedPlan);
     for(const id of ['sessionGymChoice','gym']){
@@ -230,15 +310,133 @@
     const equipmentGym=$('equipmentGym');
     if(equipmentGym){setOptions(equipmentGym,[[HUANRAN,HUANRAN]]);equipmentGym.value=HUANRAN;equipmentGym.disabled=true}
     setOptions($('type'),[
+      ['主动恢复','主动恢复'],['备餐休息日','备餐休息日'],['腿前','腿前'],['上半身','上半身'],['腿后','腿后'],
       ['训练1：胸','训练1：胸'],['训练2：背','训练2：背'],['训练3：腿','训练3：腿'],['训练4：肩','训练4：肩'],['训练5：手臂','训练5：手臂'],
       ['恢复训练','恢复训练'],['自由训练','自由训练'],['每日腹部','每日腹部'],['坡度快走','坡度快走'],['爬楼机','爬楼机']
     ]);
+    $('type').value=plans[selectedPlan].type;
     const remaining=document.querySelector('.remaining');
     if(remaining)remaining.innerHTML='<strong id="hammerLeft">焕燃星</strong><span>固定训练门店</span>';
   }
 
+  const photos=new Map();
+  for(const row of `One_Arm_Lat_Pulldown 单臂高位下拉
+V-Bar_Pulldown 对握高位下拉
+Underhand_Cable_Pulldowns 反手高位下拉
+Lying_T-Bar_Row 胸托T杠划船 Flex胸托划船
+Leverage_Iso_Row 单臂器械划船 分动式划船
+Seated_One-arm_Cable_Pulley_Rows 单臂绳索划船
+Seated_Cable_Rows 双手坐姿划船 宽距正手水平划船
+Leverage_High_Row 阔角度器械拉背 大剪刀高位下拉 分动式高位下拉
+Hyperextensions_Back_Extensions 山羊挺身
+Cable_One_Arm_Tricep_Extension 单臂肩伸位绳索臂屈伸
+Cable_Rope_Overhead_Triceps_Extension 双臂过头绳索臂屈伸 绳索过顶臂屈伸
+Standing_Biceps_Cable_Curl 绳索弯举 手臂训练
+Triceps_Pushdown 绳索下压
+Leg_Extensions 腿屈伸机
+Thigh_Adductor 臀内收机
+Smith_Machine_Squat 史密斯深蹲
+Barbell_Squat 深蹲架深蹲
+Leg_Press 45度倒蹬机
+Hack_Squat 哈克深蹲机
+Seated_Side_Lateral_Raise 坐姿侧平举机 上半程器械侧平举
+Side_Lateral_Raise 哑铃侧平举
+Barbell_Hip_Thrust 器械臀推机
+Incline_Dumbbell_Press 上斜哑铃卧推
+Leverage_Incline_Chest_Press 上斜推胸机
+Smith_Machine_Bench_Press 平板史密斯卧推 史密斯平板卧推
+Machine_Bench_Press 平板推胸机 带内收角器械平推
+Wide-Grip_Lat_Pulldown 宽握高位下拉
+Standing_Military_Press 实力推 杠铃推肩
+Machine_Shoulder_Military_Press 插片式推肩机
+Face_Pull 绳索面拉
+Front_Dumbbell_Raise 哑铃前平举
+Machine_Bicep_Curl 器械弯举
+Machine_Preacher_Curls 肩屈位器械弯举 牧师凳弯举机
+Seated_Leg_Curl 坐姿腿弯举机
+Butt_Lift_Bridge 臀桥 徒手臀桥 哑铃臀桥
+Smith_Single-Leg_Split_Squat 器械分腿蹲 保加利亚分腿蹲
+Thigh_Abductor 臀外展机
+Incline_Dumbbell_Curl 肩伸位坐姿绳索弯举
+Cable_Preacher_Curl 肩屈位绳索弯举
+Barbell_Bench_Press_-_Medium_Grip 杠铃卧推
+Smith_Machine_Incline_Bench_Press 上斜史密斯卧推
+Cable_Crossover 绳索夹胸
+Butterfly 蝴蝶机夹胸
+Dips_-_Chest_Version 双杠臂屈伸
+Leverage_Decline_Chest_Press 下斜推胸机
+Side_Bridge 侧平板支撑
+Pallof_Press Pallof抗旋转
+Cable_Crunch 高位下拉窄握卷腹
+Reverse_Hyperextension 反向山羊挺身
+Flat_Bench_Lying_Leg_Raise 器械仰卧抬腿 仰卧板抬腿
+Hanging_Leg_Raise 悬挂举腿
+Reverse_Machine_Flyes 反向蝴蝶机
+Bodyweight_Walking_Lunge 行走弓步
+Cat_Stretch 猫牛式
+Scapular_Pull-Up 肩胛引体
+Straight-Arm_Pulldown 直臂下压
+Bent-Arm_Dumbbell_Pullover 仰卧哑铃上提`.split('\n')){
+    const [id,...names]=row.split(' ');
+    for(const name of names)photos.set(name,id);
+  }
+  photos.set('Y举','Dumbbell_Scaption');
+  const variants={
+    Y举:'哑铃肩胛面上举，仅参考斜前方抬臂方向',
+    Flex胸托划船:'胸托 T 杠',双手坐姿划船:'绳索划船，计划用开肘握法',宽距正手水平划船:'坐姿绳索划船，握距不同',
+    大剪刀高位下拉:'高位拉背机',分动式高位下拉:'高位拉背机',阔角度器械拉背:'高位拉背机',
+    单臂肩伸位绳索臂屈伸:'单臂绳索下压，上臂角度不同',手臂训练:'绳索弯举示例，可换动作',
+    坐姿侧平举机:'坐姿哑铃侧平举',上半程器械侧平举:'坐姿哑铃全程示范，本项仅做上半程',
+    器械臀推机:'杠铃臀推',带内收角器械平推:'器械胸推',哑铃臀桥:'徒手臀桥',
+    器械分腿蹲:'史密斯分腿蹲',保加利亚分腿蹲:'史密斯分腿蹲',肩伸位坐姿绳索弯举:'上斜哑铃弯举，仅参考上臂位置',
+    肩屈位器械弯举:'牧师凳器械弯举',高位下拉窄握卷腹:'跪姿绳索卷腹',器械仰卧抬腿:'平凳仰卧抬腿',仰卧板抬腿:'平凳仰卧抬腿',
+    猫牛式:'猫式伸展'
+  };
+  function photoPair(name){
+    const key=normalizedName(name),id=photos.get(key);
+    if(!id)return '';
+    const label=Object.hasOwn(variants,key)?'相近动作参考 · '+variants[key]:esc(key);
+    return `<figure style="margin:12px 0"><figcaption>${label} · 点图放大</figcaption>
+      <div style="display:flex;gap:6px">${['起始','结束'].map((phase,i)=>{
+        const url='assets/poses/'+id+'-'+i+'.jpg';
+        return `<a style="flex:1;min-width:0;text-align:center" href="${url}" target="_blank" rel="noopener"><img loading="lazy" style="display:block;width:100%;height:auto;border-radius:10px" src="${url}" alt="${esc(key)} · ${phase}">${phase}</a>`;
+      }).join('')}</div></figure>`;
+  }
+  const technique=guideHtml;
+  guideHtml=name=>photoPair(name)+technique(name);
+  const prepare=renderWarmup;
+  renderWarmup=function(){
+    prepare();
+    const steps=$('warmupTracker').textContent;
+    const pictures=['猫牛式','肩胛引体','行走弓步','反向蝴蝶机','上半程器械侧平举','直臂下压','仰卧哑铃上提','实力推'].filter(x=>steps.includes(x));
+    if(pictures.length)$('warmupTracker').insertAdjacentHTML('beforeend','<details><summary>查看热身动作照片</summary>'+pictures.map(photoPair).join('')+'</details>');
+  };
+  $('postCardio').after(Object.assign(document.createElement('small'),{innerHTML:'示范照片来自 <a href="https://github.com/yuhonas/free-exercise-db">Free Exercise DB</a> · 器械型号以现场为准'}));
   const previousTracker=renderTracker;
-  renderTracker=function(){sessionGym=HUANRAN;previousTracker();injectCoreAddon();forceHuanranUI()};
+  renderTracker=function(){
+    sessionGym=HUANRAN;
+    previousTracker();
+    const current=plans[selectedPlan];
+    $('postCardio').innerHTML=`<b>有氧 · 可选</b>
+      <p>时间不够可以缩短或跳过，不影响本次训练打卡。</p>
+      <label>本次有氧<select id="cardioResult"><option>跳过</option><option>已完成</option></select></label>
+      <details><summary>查看参考时长、速度和坡度</summary>${esc(current.cardio)}</details>
+      <div class="cooldown-note"><b>训练后放松</b><br>${esc(cooldowns[selectedPlan].replace('有氧结束后','训练结束后'))}</div>`;
+    injectCoreAddon();
+    if(week.includes(selectedPlan)){
+      const p=plans[selectedPlan];
+      $('nextMeta').textContent='今日安排 · '+plans[nextIndex()].title+' ｜ '+HUANRAN+' ｜ 重量按实际填写';
+      $('coreAddonHead').querySelector('h3').textContent=(selectedPlan===8?'侧腹':'腹部')+' · 共 4 组';
+      document.querySelectorAll('.exercise-track:not(.core-exercise)').forEach((card,i)=>{
+        const [name,n,reps,,tip,warm]=p.ex[i];
+        card.querySelectorAll('.set-type').forEach((box,j)=>{if(j<warm)box.value=box.dataset.initial='warmup'});
+        card.querySelector('.alternative-note').textContent=(warm?warm+' 组热身 ＋ ':'')+(n-warm)+' 组 × '+reps+' · '+(tip||'保持动作稳定');
+        if(name==='器械弯举'){card.querySelector('.superset-next').defaultChecked=true;card.querySelector('.superset-next').checked=true;card.dataset.superset='true';card.classList.add('is-superset')}
+      });
+    }
+    $('sessionVolumeChoice').closest('label').hidden=week.includes(selectedPlan);
+    forceHuanranUI();
+  };
   const previousRender=render;
   render=function(){sessionGym=HUANRAN;if($('equipmentGym'))$('equipmentGym').value=HUANRAN;previousRender();forceHuanranUI()};
   forceHuanranUI();
